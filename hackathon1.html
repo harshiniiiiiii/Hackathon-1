@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExploreScape</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      border: none;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background-image: url(https://i.pinimg.com/736x/81/c8/27/81c827edcc977103f315cb55d21433ee.jpg);
+      background-size: cover;
+      background-position: top;
+      background-repeat: no-repeat;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: linear-gradient(transparent 50%, rgb(0, 0, 0));
+      z-index: -1;
+    }
+
+    .content {
+      position: relative;
+    }
+
+    .content img {
+      position: absolute;
+      bottom: -12%;
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 5%;
+      background-color: rgba(255, 255, 255, 0.2);
+      height: 30px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    nav a {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgb(53, 53, 53);
+      width: 110px;
+      text-align: center;
+      padding: 15px 0;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .active {
+      background-color: #16423c;
+      color: white;
+    }
+
+    nav a:hover {
+      background-color: #16423c;
+      color: white;
+    }
+
+    nav:hover>a:not(:hover) {
+      background-color: transparent;
+      color: rgb(80, 72, 72);
+    }
+
+    .title {
+      position: relative;
+      top: auto;
+      right: auto;
+      transform: none;
+      padding-top: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .title h3 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 15px;
+      color: white;
+      text-align: center;
+    }
+
+    .title h1 {
+      font-size: 15rem;
+      font-weight: 800;
+      letter-spacing: 50px;
+      text-transform: uppercase;
+      color: white;
+      text-align: center;
+      margin: -20px 0;
+    }
+
+    p {
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.7);
+      width: 70%;
+      text-align: center;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .info-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      bottom: auto;
+      z-index: 1;
+      margin-top: 20px;
+    }
+
+    .cta {
+      position: relative;
+      bottom: auto;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      z-index: 1;
+      margin-top: 50px;
+    }
+
+    .cta button {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      background-color: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50px;
+      height: 50px;
+      width: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .cta button:hover {
+      background-color: rgba(255, 255, 255, 0.8);
+      color: rgb(53, 53, 53);
+    }
+
+    .slider {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slider i {
+      padding: 0 5%;
+      font-size: 36px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Cards container - now part of the document flow */
+    .cards-container {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      transform: none;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      max-width: 960px;
+      width: 95%;
+      margin: 50px auto;
+      z-index: 1;
+    }
+
+    .card {
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      background-color: white;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-weight: bold;
+      font-size: 18px;
+      color: #0d1c42;
+      margin-bottom: 10px;
+    }
+
+    .card-description {
+      font-size: 15px;
+      color: #333;
+    }
+
+    @keyframes bottomIn {
+      from {
+        transform: translateY(200px);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .back-1 {
+      animation: bottomIn 1s ease-out forwards;
+    }
+
+    .back-2 {
+      animation: bottomIn 1.3s ease-out forwards;
+    }
+
+    .back-3 {
+      animation: bottomIn 1.5s ease-out forwards;
+    }
+
+    @keyframes bottomInText {
+      from {
+        transform: translateY(500px);
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    h3 {
+      animation: bottomInText 1s ease-out forwards;
+    }
+
+    h1 {
+      animation: bottomInText 1.2s ease-out forwards;
+    }
+
+    p {
+      animation: bottomInText 1.2s ease-out forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    button {
+      animation: bottomInText 1.2s ease-out forwards;
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    @keyframes backgroundImage {
+      from {
+        background-position: top;
+      }
+
+      to {
+        background-position: 50% 14%;
+      }
+    }
+
+    body {
+      animation: backgroundImage 1.6s ease-out forwards;
+    }
+
+    @keyframes topIn {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    nav {
+      animation: topIn 1.2s ease-out forwards;
+    }
+
+    @keyframes zoomOut {
+      from {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .slider {
+      animation: zoomOut 1.2s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a class="nav-items active">Home</a>
+      <a class="nav-items">About</a>
+      <a class="nav-items">Reviews</a>
+      <a class="nav-items">Gallery</a>
+      <a class="nav-items">Contacts</a>
+    </nav>
+  </header>
+
+  <div class="content">
+
+    <div class="title">
+      <h3>The Land of Serene Beauty</h3>
+      <h1>coorg</h1>
+    </div>
+
+    
+    <div class="info-wrap">
+      <p>
+        coorg is a tropical paradise in southern India, known for its breathtaking landscapes, rich culture, and serene backwaters. Whether you're seeking adventure, relaxation, or a taste of India's unique traditions, coorg has something for everyone. From the lush hill stations to pristine beaches, and Ayurvedic retreats to vibrant festivals, this enchanting state offers a perfect blend of natural beauty and cultural experiences.
+      </p>
+    </div>
+    
+    <div class="cta">
+      <button>
+        Explore More
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+    
+    <div class="slider">
+      <i class="fa-solid fa-chevron-left"></i>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+  </div>
+
+  <div class="cards-container">
+    <div class="card">
+      <img src="https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/sites/2/2017/05/15223239/Talacauvery.jpg" alt="Talacauvery sightseeing tour">
+      <div class="card-content">
+        <div class="card-title">1 Day Coorg Local Sightseeing Tour with Talacauvery</div>
+        <div class="card-description">
+          Starting @ Rs.1,999/- by Private Car<br>
+          (upto 4 Travelers)
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/8c/cf/6c/8ccf6ce624d0592a33347bfe9badb641.jpg" alt="Dubare sightseeing tour">
+      <div class="card-content">
+        <div class="card-title">1 Day Coorg Local Sightseeing Tour with Dubare</div>
+        <div class="card-description">
+          Starting @ Rs.2,299/- by Private Car<br>
+          (upto 4 Travelers)
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/55/07/e6/5507e6cee8685938d0e305de5a905127.jpg" alt="Bangalore to Mysore tour">
+      <div class="card-content">
+        <div class="card-title">1 Day Bangalore to Mysore Tour by Cab</div>
+        <div class="card-description">
+          Starting @ Rs.5,199/- by Private Car<br>
+          (upto 4 Travelers)
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
